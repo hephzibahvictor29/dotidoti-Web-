@@ -143,7 +143,7 @@
     border: 1px solid var(--border-subtle);
   }
 
-  nav.nav-links button {
+  nav.nav-links > button {
     border: none;
     background: transparent;
     color: var(--text-muted);
@@ -157,14 +157,14 @@
     white-space: nowrap;
   }
 
-  nav.nav-links button:hover,
-  nav.nav-links button:focus-visible {
+  nav.nav-links > button:hover,
+  nav.nav-links > button:focus-visible {
     color: var(--earth);
     background: rgba(163, 230, 53, 0.24);
     outline: none;
   }
 
-  nav.nav-links button.active {
+  nav.nav-links > button.active {
     background: var(--earth);
     color: #FFFFFF;
     box-shadow: 0 3px 10px rgba(35, 25, 18, 0.18);
@@ -301,9 +301,60 @@
     border-radius: 10px;
     padding: 0.5rem 0.75rem;
     min-height: 40px;
+    font-family: inherit;
+    font-size: 0.82rem;
     font-weight: 700;
     color: var(--earth);
     cursor: pointer;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mobile-menu-btn:focus-visible {
+    outline: 3px solid var(--lemon-deep);
+    outline-offset: 2px;
+  }
+
+  .mobile-menu-btn[aria-expanded="true"] {
+    background: var(--earth);
+    border-color: var(--earth);
+    color: #FFFFFF;
+  }
+
+  .hamburger {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 12px;
+  }
+
+  .hamburger span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease;
+  }
+
+  .hamburger span:nth-child(1) { top: 0; }
+  .hamburger span:nth-child(2) { top: 5px; }
+  .hamburger span:nth-child(3) { top: 10px; }
+
+  .mobile-menu-btn[aria-expanded="true"] .hamburger span:nth-child(1) { top: 5px; transform: rotate(45deg); }
+  .mobile-menu-btn[aria-expanded="true"] .hamburger span:nth-child(2) { opacity: 0; }
+  .mobile-menu-btn[aria-expanded="true"] .hamburger span:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+  .nav-drawer-footer,
+  .nav-backdrop {
+    display: none;
+  }
+
+  @keyframes navDrop {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   /* Toast notification banner */
@@ -1078,7 +1129,7 @@
 
   @media (max-width: 1240px) {
     .rail-track { grid-template-columns: repeat(3, 1fr); }
-    nav.nav-links button { padding: 0.42rem 0.6rem; font-size: 0.75rem; }
+    nav.nav-links > button { padding: 0.42rem 0.6rem; font-size: 0.75rem; }
   }
 
   @media (max-width: 1024px) {
@@ -1093,17 +1144,70 @@
       display: none;
       position: absolute;
       top: 100%;
-      left: 1rem;
-      right: 1rem;
+      left: 0;
+      right: 0;
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       flex-direction: column;
-      border-radius: var(--radius-lg);
-      padding: 0.75rem;
+      align-items: stretch;
+      gap: 0.2rem;
+      background: var(--bg-canvas);
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 0.75rem 1rem 1.25rem;
       box-shadow: var(--shadow-lg);
     }
-    nav.nav-links.open { display: flex; }
+    nav.nav-links.open { display: flex; animation: navDrop 0.22s ease-out; }
+    nav.nav-links > button {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      text-align: left;
+      white-space: normal;
+    }
+    nav.nav-links > button.active {
+      box-shadow: inset 4px 0 0 var(--lemon);
+    }
+    .nav-backdrop.open {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 899;
+      background: rgba(35, 25, 18, 0.4);
+    }
+    body.nav-open { overflow: hidden; }
     .mobile-menu-btn { display: inline-flex; }
     .grid-2, .grid-3, .rail-track, .grid-4, .footer-grid, .metrics-strip { grid-template-columns: 1fr; }
     .spotlight-content { padding: 1.85rem; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-inner { padding: 0.55rem 1rem; }
+    .nav-actions .lang-toggle,
+    .nav-actions .btn-lemon { display: none; }
+    .brand-mark { width: 34px; height: 34px; }
+    .brand-wordmark strong { font-size: 1.15rem; }
+    .cart-pill { padding: 0.5rem 0.7rem; }
+    .nav-drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .nav-drawer-footer .lang-toggle { align-self: flex-start; }
+    .nav-drawer-footer .lang-toggle button { min-height: 36px; padding: 0.4rem 0.9rem; }
+    .nav-drawer-footer .btn { width: 100%; min-height: 48px; font-size: 0.92rem; }
+  }
+
+  @media (max-width: 360px) {
+    .brand-wordmark span { display: none; }
+    .mobile-menu-label { display: none; }
   }
 </style>
 </head>
@@ -1137,6 +1241,13 @@
       <button type="button" data-route="gallery" onclick="navigateTo('gallery')" data-i18n="navGallery">Field Gallery</button>
       <button type="button" data-route="quiz" onclick="navigateTo('quiz')" data-i18n="navQuiz">Waste Quiz</button>
       <button type="button" data-route="pickup" onclick="navigateTo('pickup')" data-i18n="navPickup">Pickup &amp; Hubs</button>
+      <div class="nav-drawer-footer">
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="en" class="active" onclick="setLanguage('en')">EN</button>
+          <button type="button" data-lang="ha" onclick="setLanguage('ha')">HAUSA</button>
+        </div>
+        <button type="button" class="btn btn-lemon" onclick="navigateTo('pickup')" data-i18n="bookPickupBtn">Book Pickup</button>
+      </div>
     </nav>
 
     <div class="nav-actions">
@@ -1149,10 +1260,14 @@
         <span class="cart-badge" id="cartCount">0</span>
       </button>
       <button type="button" class="btn btn-lemon" onclick="navigateTo('pickup')" data-i18n="bookPickupBtn">Book Pickup</button>
-      <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+        <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="mobile-menu-label" aria-hidden="true">Menu</span>
+      </button>
     </div>
   </div>
 </header>
+<div class="nav-backdrop" id="navBackdrop" onclick="toggleMobileMenu(false)" aria-hidden="true"></div>
 
 <!-- ========================================================= -->
 <!-- PAGE 1: HOME & SPOTLIGHT                                  -->
@@ -2667,6 +2782,7 @@
     SafeStore.set('doti_lang', lang);
     document.getElementById('langBtn-en').classList.toggle('active', lang === 'en');
     document.getElementById('langBtn-ha').classList.toggle('active', lang === 'ha');
+    document.querySelectorAll('[data-lang]').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
 
     const dict = I18N[lang] || I18N.en;
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -3166,25 +3282,31 @@
     const target = document.getElementById('page-' + route) || document.getElementById('page-home');
     target.classList.add('active');
 
-    document.querySelectorAll('#mainNav button').forEach(btn => {
+    document.querySelectorAll('#mainNav > button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.route === route);
     });
 
-    const nav = document.getElementById('mainNav');
-    nav.classList.remove('open');
-    const menuBtn = document.querySelector('.mobile-menu-btn');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    toggleMobileMenu(false);
 
     window.location.hash = route;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function toggleMobileMenu() {
+  function toggleMobileMenu(force) {
     const nav = document.getElementById('mainNav');
-    const isOpen = nav.classList.toggle('open');
+    const isOpen = nav.classList.toggle('open', typeof force === 'boolean' ? force : undefined);
+    document.getElementById('navBackdrop')?.classList.toggle('open', isOpen);
+    document.body.classList.toggle('nav-open', isOpen);
     const menuBtn = document.querySelector('.mobile-menu-btn');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(isOpen));
+    if (menuBtn) {
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    }
   }
+
+  window.matchMedia('(min-width: 921px)').addEventListener('change', (e) => {
+    if (e.matches) toggleMobileMenu(false);
+  });
 
   function setSpotlight(idx) {
     const s = SPOTLIGHTS[idx] || SPOTLIGHTS[0];
@@ -4088,7 +4210,7 @@
     if (e.key === 'Escape') {
       closeModal();
       toggleCart(false);
-      document.getElementById('mainNav').classList.remove('open');
+      toggleMobileMenu(false);
     }
   });
 
